@@ -8,7 +8,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Protocol
 
-from . import minisign, package, permissions, semver
+from . import i18n, minisign, package, permissions, semver
 from .listings import Config, shared_repos
 
 MAX_CHANGELOG = 8 * 1024
@@ -146,6 +146,10 @@ def check_release(listing: dict, version: str, data: bytes, signature: str, prev
             reasons.append(f"the marketplace needs “{needed}” in the manifest")
     if pkg.readme is None:
         reasons.append("the marketplace needs a README.md")
+    try:
+        i18n.localize(_marketplace_text(m), i18n.catalogs(pkg.files))
+    except i18n.TextError as e:
+        reasons.append(str(e))
     if reasons:
         raise Refused("; ".join(reasons))
     return pkg
@@ -178,6 +182,14 @@ def check_downloads(manifest: dict, source: Source) -> None:
                 raise Refused(f"{at} could not be fetched ({e})") from e
             if size != download["size"] or sha != download["sha256"]:
                 raise Refused(f"{at} is not the declared file ({size} bytes, SHA-256 {sha})")
+
+
+def _marketplace_text(m: dict) -> dict:
+    """A copy of the manifest's marketplace text, laid out as its published entry is."""
+    text = {k: m[k] for k in ("name", "summary", "description") if k in m}
+    text["screenshots"] = [{"caption": s["caption"]} for s in m.get("screenshots", [])]
+    text["permissions"] = json.loads(json.dumps(m.get("permissions", {})))
+    return text
 
 
 def _ext(path: str) -> str:
@@ -228,7 +240,7 @@ def _publish(listing, version, release, packages, pkg, state, uploader, now) -> 
         "license": m["license"],
         "homepage": m.get("homepage"),
         "authors": m["authors"],
-        "permissions": m.get("permissions", {}),
+        "permissions": json.loads(json.dumps(m.get("permissions", {}))),
         "programs": permissions.programs(m) or None,
         "published": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "release": release.url,
@@ -236,6 +248,8 @@ def _publish(listing, version, release, packages, pkg, state, uploader, now) -> 
         **_media_entry(pid, version, pkg),
     }
     entry = {k: v for k, v in entry.items() if v is not None}
+    if texts := i18n.localize(entry, i18n.catalogs(pkg.files)):
+        entry["texts"] = texts
     upload_files(pid, entry, packages, pkg, uploader)
     state["versions"].insert(0, entry)
     state["versions"].sort(key=lambda v: semver.key(v["version"]), reverse=True)

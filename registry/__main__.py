@@ -56,10 +56,13 @@ def check_index(args) -> int:
     config = listings.load_config(ROOT)
     states = {pid: publish.load_state(ROOT, pid) for pid in current}
     body = index.build(current, states, featured, config)
+    texts = index.build_texts(current, states)
     last = json.loads((ROOT / "published" / "_index.json").read_text())
     errors = index.problems({"serial": last["serial"], "generated": last["generated"], **body})
+    if texts:
+        errors += [f"index-i18n.json: {e}" for e in index.text_problems(index.texts_document(last, texts))]
     if errors:
-        _summary("The index breaks schemas/index.schema.json:\n" + "\n".join(f"- {e}" for e in errors))
+        _summary("The index breaks its schema:\n" + "\n".join(f"- {e}" for e in errors))
         return 1
     count = sum(len(p["versions"]) for p in body["plugins"])
     if args.packages:
@@ -71,7 +74,7 @@ def check_index(args) -> int:
             _summary(f"A published package fails today's checks: {e}")
             return 1
         _summary(f"All {count} published versions' packages pass today's checks.")
-    if index.content_hash(body) == last["sha256"]:
+    if index.content_hash(body, texts) == last["sha256"]:
         _summary(f"The index from {len(body['plugins'])} plugins and {count} versions is the published serial {last['serial']}, unchanged.")
     else:
         _summary(f"The index from {len(body['plugins'])} plugins and {count} versions differs from serial {last['serial']}; the next publish signs serial {last['serial'] + 1}.")
@@ -133,9 +136,16 @@ def publish_index(current, featured, config, uploader, secret, now) -> int | Non
     """Uploads the signed index when it differs from what the target holds. Returns the uploaded serial."""
     states = {pid: publish.load_state(ROOT, pid) for pid in current}
     body = index.build(current, states, featured, config)
-    full, changed = index.finish(body, ROOT, now, secret.public.id_text)
+    texts = index.build_texts(current, states)
+    full, changed = index.finish(body, ROOT, now, secret.public.id_text, texts)
     data = index.encode(full)
     if changed or uploader.get("index.json") != data:
+        if texts:
+            document = index.texts_document(full, texts)
+            text_data = index.encode(document)
+            uploader.put("index-i18n.json", text_data, immutable=False)
+            uploader.put("index-i18n.json.minisig", index.sign_texts(text_data, document, secret).encode(),
+                         immutable=False)
         uploader.put("index.json", data, immutable=False)
         uploader.put("index.json.minisig", index.sign(data, full, secret).encode(), immutable=False)
         _summary(f"index.json serial {full['serial']}, signed by key {secret.public.id_text}.")

@@ -12,18 +12,27 @@ from . import minisign, semver
 from .listings import Config
 
 FORMAT = 1
-SCHEMA = Path(__file__).resolve().parent.parent / "schemas" / "index.schema.json"
+SCHEMAS = Path(__file__).resolve().parent.parent / "schemas"
 
 
 @cache
-def _validator():
-    return jsonschema.Draft202012Validator(json.loads(SCHEMA.read_text()))
+def _validator(name: str):
+    return jsonschema.Draft202012Validator(json.loads((SCHEMAS / name).read_text()))
+
+
+def _problems(name: str, document: dict) -> list[str]:
+    return [f"{'/'.join(str(p) for p in e.path) or '(root)'}: {e.message}"
+            for e in _validator(name).iter_errors({"format": FORMAT, **document})]
 
 
 def problems(index: dict) -> list[str]:
     """Where `index`, with or without format, breaks schemas/index.schema.json."""
-    return [f"{'/'.join(str(p) for p in e.path) or '(root)'}: {e.message}"
-            for e in _validator().iter_errors({"format": FORMAT, **index})]
+    return _problems("index.schema.json", index)
+
+
+def text_problems(texts: dict) -> list[str]:
+    """Where `texts`, with or without format, breaks schemas/index-i18n.schema.json."""
+    return _problems("index-i18n.schema.json", texts)
 
 
 def build(listings: dict[str, dict], states: dict[str, dict], featured: list[str], config: Config) -> dict:
@@ -69,15 +78,27 @@ def build(listings: dict[str, dict], states: dict[str, dict], featured: list[str
     return {"format": FORMAT, "apiVersions": config.api_versions, "featured": featured, "plugins": plugins}
 
 
-def content_hash(body: dict) -> str:
-    return hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+def build_texts(listings: dict[str, dict], states: dict[str, dict]) -> dict:
+    """Each listed version's texts in other languages, by language and JSON pointer, for index-i18n.json."""
+    plugins = {}
+    for pid in sorted(listings):
+        versions = {v["version"]: v["texts"] for v in states.get(pid, {}).get("versions", []) if v.get("texts")}
+        if versions:
+            plugins[pid] = versions
+    return plugins
 
 
-def finish(body: dict, root: Path, now: datetime, key_id: str) -> tuple[dict, bool]:
-    """Adds serial and generated. The serial only grows: with the content, or with a new signing key."""
+def content_hash(body: dict, texts: dict | None = None) -> str:
+    """Over the index alone while no plugin has texts, so an index from before index-i18n.json keeps its serial."""
+    hashed = {**body, "texts": texts} if texts else body
+    return hashlib.sha256(json.dumps(hashed, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def finish(body: dict, root: Path, now: datetime, key_id: str, texts: dict | None = None) -> tuple[dict, bool]:
+    """Adds serial and generated. The serial only grows: with the content or the texts, or with a new signing key."""
     path = root / "published" / "_index.json"
     last = json.loads(path.read_text()) if path.exists() else {"serial": 0, "sha256": ""}
-    digest = content_hash(body)
+    digest = content_hash(body, texts)
     changed = digest != last["sha256"] or key_id != last.get("key")
     serial = last["serial"] + 1 if changed else last["serial"]
     generated = now.strftime("%Y-%m-%dT%H:%M:%SZ") if changed else last.get("generated")
@@ -93,3 +114,12 @@ def encode(index: dict) -> bytes:
 
 def sign(data: bytes, index: dict, secret: minisign.SecretKey) -> str:
     return minisign.sign(data, secret, f"file:index.json serial:{index['serial']} generated:{index['generated']}")
+
+
+def sign_texts(data: bytes, document: dict, secret: minisign.SecretKey) -> str:
+    return minisign.sign(data, secret, f"file:index-i18n.json serial:{document['serial']} generated:{document['generated']}")
+
+
+def texts_document(index: dict, texts: dict) -> dict:
+    """index-i18n.json for a finished index: its serial and generated, so HikariSub pairs the two."""
+    return {"format": FORMAT, "serial": index["serial"], "generated": index["generated"], "plugins": texts}
