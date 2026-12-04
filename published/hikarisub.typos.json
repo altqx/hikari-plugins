@@ -1,0 +1,34 @@
+{
+  "id": "hikarisub.typos",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "sha256": "5bf02882c0a6f09ac655f79c9cd673369c8ee956cfedede19b85915ff497ea65",
+      "size": 2075,
+      "api": 1,
+      "tier": "restricted",
+      "name": "Typos",
+      "summary": "Underlines common misspellings in the line editor and offers the fix.",
+      "description": "Runs typos-lsp on each open file's text and translation. Each misspelling it knows, such as “teh” or “recieve”, shows in the Problems panel and as a wavy underline, with the correction as a quick fix (Alt+Enter). Override tags are left out of the check, and a fix never touches them. Nothing leaves your computer.",
+      "license": "MIT",
+      "homepage": "https://github.com/altqx/hikari-official-plugins/tree/main/plugins/typos",
+      "authors": [
+        "altqx"
+      ],
+      "permissions": {
+        "programs": "Runs typos-lsp, a spelling checker, on the text you edit."
+      },
+      "programs": [
+        {
+          "id": "typos-lsp",
+          "network": false
+        }
+      ],
+      "published": "2026-12-04T05:23:33Z",
+      "release": "https://github.com/altqx/hikari-official-plugins/releases/tag/hikarisub.typos-v1.0.0",
+      "changelog": "- Marks common misspellings in the text and translation with typos-lsp 0.1.58, with the correction as a quick fix.",
+      "readme": "p/hikarisub.typos/1.0.0/README.md"
+    }
+  ],
+  "refused": []
+}
