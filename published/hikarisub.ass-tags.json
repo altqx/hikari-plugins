@@ -1,0 +1,26 @@
+{
+  "id": "hikarisub.ass-tags",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "sha256": "e8603cfcd1397803f93c2da1ce220633d47a3671fd1928b230ae329d0796ff76",
+      "size": 3445,
+      "api": 1,
+      "tier": "restricted",
+      "name": "ASS tags",
+      "summary": "Completes override tag arguments and explains a tag when you hover over it.",
+      "description": "In the line editor, typing \\fad( offers common fade lengths, and \\fn offers the fonts the file's Styles use. Resting the pointer on an override tag shows what it does with its arguments, such as “Fade: 200 ms in, 300 ms out”.",
+      "license": "MIT",
+      "homepage": "https://github.com/altqx/hikari-official-plugins/tree/main/plugins/ass-tags",
+      "authors": [
+        "altqx"
+      ],
+      "permissions": {},
+      "published": "2026-12-04T05:20:40Z",
+      "release": "https://github.com/altqx/hikari-official-plugins/releases/tag/hikarisub.ass-tags-v1.0.0",
+      "changelog": "- Completes `\\fad(` with fade lengths and `\\fn` with the Styles' fonts.\n- Explains the override tag under the pointer, with its arguments.",
+      "readme": "p/hikarisub.ass-tags/1.0.0/README.md"
+    }
+  ],
+  "refused": []
+}
