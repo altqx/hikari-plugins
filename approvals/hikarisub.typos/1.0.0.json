@@ -1,0 +1,8 @@
+{
+  "sha256": "5bf02882c0a6f09ac655f79c9cd673369c8ee956cfedede19b85915ff497ea65",
+  "release": "https://github.com/altqx/hikari-official-plugins/releases/tag/hikarisub.typos-v1.0.0",
+  "asks": [
+    "running its programs",
+    "program typos-lsp"
+  ]
+}
