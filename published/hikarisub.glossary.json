@@ -1,0 +1,27 @@
+{
+  "id": "hikarisub.glossary",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "sha256": "3bd1f99b5ba76de5236d49d1fd0747295aa58ebac83a74383543171863a8b10b",
+      "size": 4502,
+      "api": 1,
+      "tier": "restricted",
+      "name": "Glossary",
+      "summary": "Checks the subtitles against your team's glossary and offers the preferred term.",
+      "description": "List the terms your team avoids, each with the term to use instead, and every Line that uses one shows a problem in the Problems list, a squiggle in the line editor and a mark in the Grid. Quick fix puts the preferred term in. A Project can keep its own glossary.",
+      "license": "MIT",
+      "homepage": "https://github.com/altqx/hikari-official-plugins/tree/main/plugins/glossary",
+      "authors": [
+        "altqx"
+      ],
+      "permissions": {},
+      "published": "2026-12-04T05:17:14Z",
+      "release": "https://github.com/altqx/hikari-official-plugins/releases/tag/hikarisub.glossary-v1.0.0",
+      "changelog": "- Checks every open subtitle file against your glossary and shows each avoided term as a problem, with a quick fix to the preferred term.\n- Matches whole words, outside override tags, and keeps the capitals of the word it replaces.",
+      "readme": "p/hikarisub.glossary/1.0.0/README.md",
+      "icon": "p/hikarisub.glossary/1.0.0/icon.svg"
+    }
+  ],
+  "refused": []
+}
