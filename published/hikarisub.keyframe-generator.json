@@ -2,6 +2,27 @@
   "id": "hikarisub.keyframe-generator",
   "versions": [
     {
+      "version": "2.0.0",
+      "sha256": "86edc0113c2aa65cf0145c29a9b999873f12f8e8fb7dd275b0758796f23fc1bf",
+      "size": 77791,
+      "api": 1,
+      "tier": "restricted",
+      "name": "Keyframe generator",
+      "summary": "Finds the video's scene changes and makes keyframes from them.",
+      "description": "",
+      "license": "MIT",
+      "homepage": "https://github.com/altqx/hikari-official-plugins",
+      "authors": [
+        "altqx"
+      ],
+      "permissions": {},
+      "published": "2026-12-14T05:49:33Z",
+      "release": "https://github.com/altqx/hikari-official-plugins/releases/tag/hikarisub.keyframe-generator-v2.0.0",
+      "changelog": "- Ported to WebAssembly (`wasm32-wasip2`).",
+      "readme": "p/hikarisub.keyframe-generator/2.0.0/README.md",
+      "icon": "p/hikarisub.keyframe-generator/2.0.0/icon.svg"
+    },
+    {
       "version": "1.0.1",
       "sha256": "1b157af3a5ebf8c3d1b3d55be3b1597d6b2ce7390e347baea730a48802a214a7",
       "size": 6498,

@@ -2,6 +2,27 @@
   "id": "hikarisub.glossary",
   "versions": [
     {
+      "version": "2.0.0",
+      "sha256": "42a5e506b20c0bdcc2fda09ee7087b5f8d9b9f668d4bc18dbfb437594305ef29",
+      "size": 69338,
+      "api": 1,
+      "tier": "restricted",
+      "name": "Glossary",
+      "summary": "Checks the subtitles against your team's glossary and offers the preferred term.",
+      "description": "List the terms your team avoids, each with the term to use instead, and every Line that uses one shows a problem in the Problems list, a squiggle in the line editor and a mark in the Grid. Quick fix puts the preferred term in. A Project can keep its own glossary.",
+      "license": "MIT",
+      "homepage": "https://github.com/altqx/hikari-official-plugins/tree/main/plugins/glossary",
+      "authors": [
+        "altqx"
+      ],
+      "permissions": {},
+      "published": "2026-12-14T05:49:33Z",
+      "release": "https://github.com/altqx/hikari-official-plugins/releases/tag/hikarisub.glossary-v2.0.0",
+      "changelog": "- Ported to WebAssembly (`wasm32-wasip2`).",
+      "readme": "p/hikarisub.glossary/2.0.0/README.md",
+      "icon": "p/hikarisub.glossary/2.0.0/icon.svg"
+    },
+    {
       "version": "1.0.0",
       "sha256": "3bd1f99b5ba76de5236d49d1fd0747295aa58ebac83a74383543171863a8b10b",
       "size": 4502,

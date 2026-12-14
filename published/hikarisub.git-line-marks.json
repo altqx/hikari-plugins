@@ -2,6 +2,29 @@
   "id": "hikarisub.git-line-marks",
   "versions": [
     {
+      "version": "2.0.0",
+      "sha256": "4faf848de3002d6a975db61075123ac2059ea85d7c7ab59ed7e1062a5d6aa27a",
+      "size": 118906,
+      "api": 1,
+      "tier": "restricted",
+      "name": "Git line marks",
+      "summary": "Marks the Lines added, changed or removed since a git branch, tag or commit.",
+      "description": "Pick a branch, tag or commit, and the Grid marks each Line added, changed or removed since then, with a tooltip that names the change. Lines are matched as ASS Events, so a moved or retimed Line reads as changed. Marks refresh after each save and are never written into the file.",
+      "license": "MIT",
+      "homepage": "https://github.com/altqx/hikari-official-plugins/tree/main/plugins/git-line-marks",
+      "authors": [
+        "altqx"
+      ],
+      "permissions": {
+        "vcs.read": "Compares your subtitle file with the branch, tag or commit you pick, to mark the Lines that changed since then."
+      },
+      "published": "2026-12-14T05:49:33Z",
+      "release": "https://github.com/altqx/hikari-official-plugins/releases/tag/hikarisub.git-line-marks-v2.0.0",
+      "changelog": "- Ported from LuaJIT to a Rust WebAssembly (`wasm32-wasip2`) component with full feature and test parity.",
+      "readme": "p/hikarisub.git-line-marks/2.0.0/README.md",
+      "icon": "p/hikarisub.git-line-marks/2.0.0/icon.svg"
+    },
+    {
       "version": "1.0.1",
       "sha256": "4092684b09bcafa716e4a73b41150351355df871ea41ecebac5f9744d0be3cdf",
       "size": 13207,

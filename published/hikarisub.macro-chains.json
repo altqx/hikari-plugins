@@ -2,6 +2,27 @@
   "id": "hikarisub.macro-chains",
   "versions": [
     {
+      "version": "2.0.0",
+      "sha256": "499600cdbcbeacf7ac35873f3f14005914b18fde249a9084dbb47201b5cac915",
+      "size": 171702,
+      "api": 1,
+      "tier": "restricted",
+      "name": "Macro chains",
+      "summary": "Records commands and Automation macros as a chain and runs it again as one undo step.",
+      "description": "Record a chain of HikariSub commands and Automation macros, with their dialog answers, and run it again as one undo step. Each dialog field can stay as recorded, be asked for when the chain runs, or be left out. Imports AegisubChain chains. Inspired by AegisubChain by arch1t3cht.",
+      "license": "MIT",
+      "homepage": "https://github.com/altqx/hikari-official-plugins/tree/main/plugins/macro-chains",
+      "authors": [
+        "altqx"
+      ],
+      "permissions": {},
+      "published": "2026-12-14T05:49:33Z",
+      "release": "https://github.com/altqx/hikari-official-plugins/releases/tag/hikarisub.macro-chains-v2.0.0",
+      "changelog": "- Ported from LuaJIT to a Rust WebAssembly Component (`wasm32-wasip2`, `plugin.wasm`) with full feature and test parity.",
+      "readme": "p/hikarisub.macro-chains/2.0.0/README.md",
+      "icon": "p/hikarisub.macro-chains/2.0.0/icon.svg"
+    },
+    {
       "version": "1.0.1",
       "sha256": "a7db8381f13eca57d5989dfaea7dd3e6a4fa078bc6bef9619c1dad9075de9f74",
       "size": 18509,
