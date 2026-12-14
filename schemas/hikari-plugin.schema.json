@@ -26,6 +26,16 @@
       "type": "integer",
       "minimum": 1
     },
+    "hikari": {
+      "description": "The oldest stable HikariSub version the plugin needs, as >=MAJOR.MINOR.PATCH (stable versions only, never pre-release tags).",
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^>=(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "wasm": {
+      "description": "The plugin's WebAssembly Component Model (wasm32-wasip2) binary in the package.",
+      "$ref": "#/$defs/WasmPath"
+    },
     "main": {
       "description": "The plugin's code: a Lua file the helper runs, or a program from contributes.programs that speaks the plugin protocol over JSON-RPC. Without main the package runs no code of its own.",
       "oneOf": [
@@ -180,6 +190,10 @@
               "qml": {
                 "description": "Full trust only: the panel is this QML file in the package instead of a widget tree.",
                 "$ref": "#/$defs/QmlPath"
+              },
+              "entry": {
+                "description": "Full trust only: the panel is this HTML WebView entry file in the package instead of a widget tree.",
+                "$ref": "#/$defs/HtmlPath"
               },
               "icon": {"$ref": "#/$defs/IconRef"}
             }
@@ -618,11 +632,11 @@
   },
   "anyOf": [
     {
-      "description": "Only Full trust plugins can ship QML panels.",
+      "description": "Only Full trust plugins can ship custom QML or WebView panels.",
       "properties": {"tier": {"const": "unrestricted"}},
       "required": ["tier"]
     },
-    {"properties": {"contributes": {"properties": {"panels": {"items": {"properties": {"qml": {"maxLength": 0}}}}}}}}
+    {"properties": {"contributes": {"properties": {"panels": {"items": {"properties": {"qml": {"maxLength": 0}, "entry": {"maxLength": 0}}}}}}}}
   ],
   "$defs": {
     "LocalId": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64},
@@ -647,6 +661,16 @@
       "type": "string",
       "maxLength": 200,
       "pattern": "^([A-Za-z0-9_][A-Za-z0-9_.-]*/)*[A-Za-z0-9_][A-Za-z0-9_.-]*\\.lua$"
+    },
+    "WasmPath": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^([A-Za-z0-9_][A-Za-z0-9_.-]*/)*[A-Za-z0-9_][A-Za-z0-9_.-]*\\.wasm$"
+    },
+    "HtmlPath": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^([A-Za-z0-9_][A-Za-z0-9_.-]*/)*[A-Za-z0-9_][A-Za-z0-9_.-]*\\.html$"
     },
     "NodePort": {
       "type": "object",

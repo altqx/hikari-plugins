@@ -111,6 +111,11 @@ def open_package(data: bytes, api_version: int, platform: str | None = None) -> 
         raise PackageError(f"needs API {manifest['api']}; the newest is {api_version}")
     if isinstance(manifest.get("main"), str) and manifest["main"] not in files:
         raise PackageError(f"{manifest['main']}: main file missing")
+    if isinstance(manifest.get("wasm"), str) and manifest["wasm"] not in files:
+        raise PackageError(f"{manifest['wasm']}: wasm file missing")
+    for panel in manifest.get("contributes", {}).get("panels", []):
+        if isinstance(panel.get("entry"), str) and panel["entry"] not in files:
+            raise PackageError(f"{panel['entry']}: panel entry file missing")
     _check_kind(manifest)
     _check_ids(manifest)
     _check_programs(manifest, files, platform)
@@ -126,8 +131,8 @@ def icon_roles() -> tuple[str, ...]:
 
 
 def _check_kind(m: dict) -> None:
-    """A package without main runs no code, so it holds nothing that needs code (docs/plugins.md, Kinds of package)."""
-    if "main" in m:
+    """A package without main or wasm runs no code, so it holds nothing that needs code (docs/plugins.md, Kinds of package)."""
+    if "main" in m or "wasm" in m:
         return
     contributes, permissions = m.get("contributes", {}), m.get("permissions", {})
     programs = bool(contributes.get("programs"))

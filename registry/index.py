@@ -44,7 +44,7 @@ def build(listings: dict[str, dict], states: dict[str, dict], featured: list[str
         revoked = {r["version"]: r for r in listing.get("revokedVersions", [])}
         versions = []
         for v in sorted(state["versions"], key=lambda v: semver.key(v["version"]), reverse=True):
-            out = {k: v[k] for k in ("version", "api", "tier", "name", "summary", "description", "license", "authors",
+            out = {k: v[k] for k in ("version", "api", "hikari", "tier", "name", "summary", "description", "license", "authors",
                                      "permissions", "sha256", "size", "published", "changelog") if k in v}
             if "packages" in v:
                 out["packages"] = {p: {"url": f"{config.base_url}/p/{pid}/{v['version']}-{p}.hikariplugin", **x}

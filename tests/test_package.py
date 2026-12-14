@@ -113,6 +113,30 @@ class PackageTests(unittest.TestCase):
         qml = manifest(contributes={"panels": [{"id": "view", "title": "View", "qml": "view.qml"}]})
         self.refused(files_for(qml, **{"view.qml": b"import QtQuick\nItem {}\n"}), "manifest")
 
+    def test_wasm_plugin_and_webview_entry_and_min_hikari(self):
+        wasm_manifest = manifest(
+            main=None,
+            wasm="plugin.wasm",
+            hikari=">=0.1.0",
+            contributes={"commands": [{"id": "run", "title": "Run"}]},
+        )
+        wasm_files = files_for(wasm_manifest, **{"main.lua": None, "plugin.wasm": b"\x00asm\x01\x00\x00\x00"})
+        pkg = opened(wasm_files)
+        self.assertEqual(pkg.manifest["wasm"], "plugin.wasm")
+        self.assertEqual(pkg.manifest["hikari"], ">=0.1.0")
+        self.refused(files_for(wasm_manifest, **{"main.lua": None}), "wasm file missing")
+        self.refused(files_for({**wasm_manifest, "hikari": ">=0.1.0-beta.7"}, **{"main.lua": None, "plugin.wasm": b"\x00asm"}), "manifest: hikari")
+
+        web_restricted = manifest(
+            main=None,
+            wasm="plugin.wasm",
+            contributes={"panels": [{"id": "view", "title": "View", "entry": "ui/index.html"}]},
+        )
+        self.refused(files_for(web_restricted, **{"main.lua": None, "plugin.wasm": b"\x00asm", "ui/index.html": b"<!doctype html>"}), "manifest")
+        web_full = {**web_restricted, "tier": "unrestricted"}
+        opened(files_for(web_full, **{"main.lua": None, "plugin.wasm": b"\x00asm", "ui/index.html": b"<!doctype html>"}))
+        self.refused(files_for(web_full, **{"main.lua": None, "plugin.wasm": b"\x00asm"}), "panel entry file missing")
+
     def test_a_package_for_one_platform_may_hold_256_mib(self):
         m = with_tools()
         big = {**files_for(m), tool("linux-x64"): b"x", "data/big.bin": bytes(100 * 1024 * 1024)}

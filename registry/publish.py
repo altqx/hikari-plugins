@@ -233,6 +233,7 @@ def _publish(listing, version, release, packages, pkg, state, uploader, now) -> 
         "version": version,
         **_where(packages),
         "api": m["api"],
+        "hikari": m.get("hikari"),
         "tier": m.get("tier", "restricted"),
         "name": m["name"],
         "summary": m["summary"],
