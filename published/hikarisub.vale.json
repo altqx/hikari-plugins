@@ -1,0 +1,43 @@
+{
+  "id": "hikarisub.vale",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "sha256": "da853f675e53e68ea5692a4b6acc8d365df7122725ac6fcbdff2dd985ace84d1",
+      "size": 79410,
+      "api": 1,
+      "tier": "restricted",
+      "name": "Vale",
+      "summary": "Checks the style of your subtitles with Vale and lists what it finds as problems.",
+      "description": "Runs Vale, the prose linter, on each Line's text and translation. Every alert shows in the Problems list, as a squiggle in the line editor and as a mark in the Grid, as an error, a warning or information. It comes with a small style set for subtitles, or uses your own .vale.ini and styles. Override tags are left out of the check. Nothing leaves your computer.",
+      "license": "MIT",
+      "homepage": "https://github.com/altqx/hikari-official-plugins/tree/main/plugins/vale",
+      "authors": [
+        "altqx"
+      ],
+      "permissions": {
+        "programs": "Runs Vale, a style checker, on the text you edit.",
+        "background": "Checks again a moment after you stop typing.",
+        "files": [
+          {
+            "id": "vale",
+            "title": "Vale folder",
+            "writable": false,
+            "reason": "Reads your own .vale.ini and its styles, when you name one in the plugin's settings."
+          }
+        ]
+      },
+      "programs": [
+        {
+          "id": "vale",
+          "network": false
+        }
+      ],
+      "published": "2026-12-25T08:51:55Z",
+      "release": "https://github.com/altqx/hikari-official-plugins/releases/tag/hikarisub.vale-v1.0.0",
+      "changelog": "- Checks the text and translation with Vale 3.31.0 (3.26.0 on Windows) and shows its alerts as problems, with override tags left out.\n- Comes with a small style set for subtitles, or uses your own `.vale.ini` and styles.\n- Leaves karaoke, generated and included Lines and karaoke templates alone.\n- When a style file stops Vale, the warning names the file and the line.",
+      "readme": "p/hikarisub.vale/1.0.0/README.md"
+    }
+  ],
+  "refused": []
+}
